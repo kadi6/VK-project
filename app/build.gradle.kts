@@ -1,10 +1,13 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.hilt.android)
-    alias(libs.plugins.google.devtools.ksp)
+    // alias(libs.plugins.hilt.android)
+    alias(libs.plugins.google.devtools.ksp)                                                             // Интегрирует обработку Kotlin-кода процессорами KSP в сборку проекта
 }
 
 android {
@@ -31,25 +34,28 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_17                                                   // Определяет версию языка Java, возможности которой разрешено использовать в исходном Java-коде
+        targetCompatibility = JavaVersion.VERSION_17                                                   // Определяет целевую версию байткода, генерируемого Java-компилятором
     }
-    //    compileOptions {
-    //        sourceCompatibility = JavaVersion.VERSION_11
-    //        targetCompatibility = JavaVersion.VERSION_11
-    //    }
-    kotlinOptions {
-        jvmTarget = "1.8"
-    }
+
+
     buildFeatures {
         compose = true
     }
-    hilt {
-        enableAggregatingTask = false
+
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
-    ksp {
-        arg("room.schemaLocation", "$projectDir/schemas")
-    }
+}
+
+//hilt {
+//    enableAggregatingTask = true
+//}
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 
@@ -58,7 +64,7 @@ dependencies {
 
     // Подключаем модули
     implementation(project(":core"))
-    implementation(project(":feature appdetails"))
+    //implementation(project(":feature appdetails"))
 
 
     // --- Базовые библиотеки Android и Kotlin ---
@@ -88,16 +94,21 @@ dependencies {
     implementation(libs.retrofit.converter.kotlinx.serialization)                                       // Конвертер JSON для Retrofit
 
 
-    // --- Внедрение зависимостей (Dagger Hilt) ---
-    implementation(libs.hilt.android)                                                                   // Основная библиотека Hilt
-    implementation(libs.hilt.navigation.compose)                                                        // Интеграция Hilt с навигацией Compose
-    ksp(libs.hilt.compiler)                                                                             // Кодогенератор Hilt (требует плагин kapt)
+    // --- Внедрение зависимостей Dagger 2 ---                                                          // Библиотеки Hilt уже содержат Dagger и его компилятор в качестве транзитивных зависимостей
+    implementation(libs.dagger)                                                                         // Предоставляет API библиотеки: @Component, @Module, @Provides и другие аннотации
+    ksp(libs.dagger.compiler)                                                                           // Обрабатывает аннотации и генерирует реализации компонентов, фабрики и другой код DI
+
+
+    // --- Внедрение зависимостей (Hilt) ---
+    // implementation(libs.hilt.android)                                                                // Основная библиотека Hilt
+    // implementation(libs.hilt.navigation.compose)                                                     // Интеграция Hilt с навигацией Compose
+    // ksp(libs.hilt.compiler)                                                                          // Кодогенератор Hilt (требует плагин kapt / ksp)
 
 
     // --- Локальная база данных (Room) ---
     implementation(libs.room.runtime)                                                                   // Основной рантайм Room
     implementation(libs.room.ktx)                                                                       // Поддержка Coroutines для Room
-    ksp(libs.room.compiler)                                                                             // Кодогенератор Room (требует плагин kapt)
+    ksp(libs.room.compiler)                                                                             // Кодогенератор Room (требует плагин kapt / ksp)
 
 
     // --- Навигация ---

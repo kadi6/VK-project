@@ -6,6 +6,7 @@ import com.kadico.vk_project.app.domain.GetAppInfoUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 
 
@@ -19,7 +20,7 @@ import kotlin.coroutines.cancellation.CancellationException
 
 
 
-class ListAppsViewModel(
+class ListAppsViewModel @Inject constructor(                                                            // @Inject tells Dagger how to create instances of ListAppsViewModel
     private val getAppInfoUseCase: GetAppInfoUseCase
 ) : ViewModel() {
 

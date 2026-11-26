@@ -2,16 +2,16 @@
 
 
 # Инструменты сборки и Kotlin
-agp = "8.11.2"
-kotlin = "2.0.21"
+agp = "8.11.1"
+kotlin = "2.2.21"
 
 
 # Базовые библиотеки Android
-coreKtx = "1.15.0"
+coreKtx = "1.16.0"
 lifecycleRuntimeKtx = "2.8.7"
-activityCompose = "1.13.0"
+activityCompose = "1.10.1"
 navigationCompose = "2.8.5"
-viewmodelCompose = "2.6.1"
+viewmodelCompose = "2.8.7"
 
 
 # Jetpack Compose (BOM контролирует версии компонентов)
@@ -28,20 +28,24 @@ okhttp = "4.12.0"
 kotlinxSerializationJson = "1.7.3"
 
 
-# Внедрение зависимостей (Dagger Hilt)
+# Dagger 2
+dagger = "2.57.2"
+
+
+# Внедрение зависимостей (Hilt)
 hilt = "2.57.2"
 
 
 # База данных (Room)
-room = "2.6.1"
+room = "2.7.2"
 
 
 # Инструменты обработки кода
-ksp = "2.0.21-1.0.26"
+ksp = "2.2.21-2.0.5"
 
 
 # UI Support
-appcompat = "1.8.0"
+appcompat = "1.7.1"
 material = "1.14.0"
 
 
@@ -85,7 +89,12 @@ coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref 
 coil-network-okhttp = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil" }
 
 
-# --- Dagger Hilt ---
+# --- Dagger 2 ---
+dagger = { group = "com.google.dagger", name = "dagger", version.ref = "dagger" }
+dagger-compiler = { group = "com.google.dagger", name = "dagger-compiler", version.ref = "dagger" }
+
+
+# --- Hilt ---
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
 hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version = "1.2.0" }

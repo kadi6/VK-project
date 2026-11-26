@@ -1,3 +1,7 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
@@ -30,13 +34,7 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    //    compileOptions {
-    //        sourceCompatibility = JavaVersion.VERSION_11
-    //        targetCompatibility = JavaVersion.VERSION_11
-    //    }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
+
     buildFeatures {
         compose = true
     }
@@ -48,6 +46,12 @@ android {
     }
     testOptions {
         targetSdk = 36
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
@@ -85,13 +89,13 @@ dependencies {
     // --- Внедрение зависимостей (Dagger Hilt) ---
     implementation(libs.hilt.android)                                                                   // Основная библиотека Hilt
     implementation(libs.hilt.navigation.compose)                                                        // Интеграция Hilt с навигацией Compose
-    ksp(libs.hilt.compiler)                                                                            // Кодогенератор Hilt (требует плагин kapt)
+    ksp(libs.hilt.compiler)                                                                             // Кодогенератор Hilt (требует плагин kapt / hilt)
 
 
     // --- Локальная база данных (Room) ---
     implementation(libs.room.runtime)                                                                   // Основной рантайм Room
     implementation(libs.room.ktx)                                                                       // Поддержка Coroutines для Room
-    ksp(libs.room.compiler)                                                                             // Кодогенератор Room (требует плагин kapt)
+    ksp(libs.room.compiler)                                                                             // Кодогенератор Room (требует плагин kapt / hilt)
 
 
 

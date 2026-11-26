@@ -2,6 +2,7 @@ package com.kadico.vk_project.app.data
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
+import javax.inject.Inject
 
 
 
@@ -21,7 +22,9 @@ import androidx.compose.material.icons.filled.Email
 
 
 
-class AppInfoApi {
+
+
+class AppInfoApi @Inject constructor() {
     suspend fun get(): AppInfoDto {
 
         return AppInfoDto(

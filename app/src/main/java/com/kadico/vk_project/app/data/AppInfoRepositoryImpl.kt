@@ -2,6 +2,7 @@ package com.kadico.vk_project.app.data
 
 import com.kadico.vk_project.app.domain.AppInfo
 import com.kadico.vk_project.app.domain.AppInfoRepository
+import javax.inject.Inject
 
 
 
@@ -11,12 +12,7 @@ import com.kadico.vk_project.app.domain.AppInfoRepository
 
 
 
-
-
-
-
-
-class AppInfoRepositoryImpl(
+class AppInfoRepositoryImpl @Inject constructor(
     private val api: AppInfoApi,
     private val mapper: AppInfoMapper
 ): AppInfoRepository {

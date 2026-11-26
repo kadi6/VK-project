@@ -21,5 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "VK-project"
 include(":app")
-include(":feature appdetails")
+//include(":feature appdetails")
 include(":core")

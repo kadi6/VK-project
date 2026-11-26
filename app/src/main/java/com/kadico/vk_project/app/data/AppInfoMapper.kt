@@ -1,6 +1,7 @@
 package com.kadico.vk_project.app.data
 
 import com.kadico.vk_project.app.domain.AppInfo
+import javax.inject.Inject
 
 
 
@@ -13,7 +14,7 @@ import com.kadico.vk_project.app.domain.AppInfo
 
 
 
-class AppInfoMapper {
+class AppInfoMapper @Inject constructor() {
     fun map(dto: AppInfoDto) : AppInfo {
         return AppInfo(
             iconApp = dto.iconApp,

@@ -1,23 +1,16 @@
 package com.kadico.vk_project.app.presentation.navigation
 
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.kadico.details.presentation.AppDetailsScreen
-import com.kadico.vk_project.app.di.AppContainer
+import com.kadico.vk_project.R
 import com.kadico.vk_project.app.presentation.listapps.ListApps
 import com.kadico.vk_project.app.presentation.listapps.ListAppsViewModel
-
-
-
-
-
 
 
 /*
@@ -33,7 +26,7 @@ import com.kadico.vk_project.app.presentation.listapps.ListAppsViewModel
 fun AppNavHost(
     modifier: Modifier,
     navController: NavHostController,
-    appContainer: AppContainer
+    viewModel: ListAppsViewModel
 ) {
 
     val appNavigator = remember(navController) {
@@ -49,38 +42,21 @@ fun AppNavHost(
     ) {
 
         composable<ListAppsRoute> {
-
-
-            //  Подготавливаем фабрику
-            val factory = viewModelFactory {
-                initializer {
-                    ListAppsViewModel(
-                        appContainer.getAppInfoUseCase
-                    )
-                }
-            }
-
-
-            //  Запрашиваем ViewModel
-            val viewModel: ListAppsViewModel = viewModel(factory = factory)
-
-
-            //  Передаем ViewModel экрану
             ListApps(
-                viewModel = viewModel,
+                viewModel = viewModel,                                                                  //  Передаем ViewModel экрану
                 onAppClick = { navController.navigate(DetailsRoute) }
             )
-
-
         }
-
 
 
         composable<DetailsRoute> {
-            AppDetailsScreen(
-                navigator = appNavigator
-            )
+            Text(stringResource(R.string.details_screen_temporarily_disabled))
         }
+//        composable<DetailsRoute> {
+//            AppDetailsScreen(
+//                navigator = appNavigator
+//            )
+//        }
 
     }
 

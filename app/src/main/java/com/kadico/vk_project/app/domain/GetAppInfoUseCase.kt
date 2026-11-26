@@ -1,5 +1,7 @@
 package com.kadico.vk_project.app.domain
 
+import javax.inject.Inject
+
 
 
 
@@ -24,7 +26,7 @@ interface GetAppInfoUseCase {
 }
 
 
-class GetAppInfoUseCaseImpl(
+class GetAppInfoUseCaseImpl @Inject constructor(
     private val repository: AppInfoRepository                                                        // В зависимость указываем интерфейс
 ) : GetAppInfoUseCase {
 
