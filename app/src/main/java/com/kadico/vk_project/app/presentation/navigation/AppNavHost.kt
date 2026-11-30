@@ -1,14 +1,13 @@
 package com.kadico.vk_project.app.presentation.navigation
 
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.kadico.vk_project.R
+import com.kadico.details.presentation.AppDetailsScreen
 import com.kadico.vk_project.app.presentation.listapps.ListApps
 import com.kadico.vk_project.app.presentation.listapps.ListAppsViewModel
 
@@ -26,7 +25,6 @@ import com.kadico.vk_project.app.presentation.listapps.ListAppsViewModel
 fun AppNavHost(
     modifier: Modifier,
     navController: NavHostController,
-    viewModel: ListAppsViewModel
 ) {
 
     val appNavigator = remember(navController) {
@@ -42,6 +40,9 @@ fun AppNavHost(
     ) {
 
         composable<ListAppsRoute> {
+
+            val viewModel: ListAppsViewModel = hiltViewModel<ListAppsViewModel>()                       // Привязываем ViewModel к пункту назначения
+
             ListApps(
                 viewModel = viewModel,                                                                  //  Передаем ViewModel экрану
                 onAppClick = { navController.navigate(DetailsRoute) }
@@ -49,15 +50,19 @@ fun AppNavHost(
         }
 
 
+
         composable<DetailsRoute> {
-            Text(stringResource(R.string.details_screen_temporarily_disabled))
+            AppDetailsScreen(
+                navigator = appNavigator
+            )
         }
-//        composable<DetailsRoute> {
-//            AppDetailsScreen(
-//                navigator = appNavigator
-//            )
-//        }
 
     }
+
+
+//        composable<DetailsRoute> {
+//            Text(stringResource(R.string.details_screen_temporarily_disabled))
+//        }
+
 
 }

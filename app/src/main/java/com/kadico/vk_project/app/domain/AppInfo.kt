@@ -2,14 +2,10 @@ package com.kadico.vk_project.app.domain
 
 import androidx.compose.ui.graphics.vector.ImageVector
 
+/**
+ * Domain model - модель предметной области нашего приложения
+ */
 
-
-
-
-
-    /*
-        Domain model - модель предметной области нашего приложения
-    */
 
 
 

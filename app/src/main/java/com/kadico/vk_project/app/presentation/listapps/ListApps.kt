@@ -4,14 +4,18 @@ package com.kadico.vk_project.app.presentation.listapps
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -32,24 +36,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kadico.vk_project.R
-import com.kadico.vk_project.app.data.FakeData.listApps
 import com.kadico.vk_project.app.domain.AppInfo
 import com.kadico.vk_project.app.presentation.theme.VKprojectTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-
-
-
-
-
-
-
-    /*
-        Список приложений
-    */
+/*
+    Список приложений
+*/
 
 
 
@@ -65,12 +61,18 @@ fun ListApps(
     onAppClick: () -> Unit,
 ) {
 
+
+    val uiState = viewModel.uiState
+        .collectAsStateWithLifecycle().value
+
+
+
     // Создаем состояние для Snackbar и область для запуска корутин
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
     ListApps(
-        viewModel = viewModel,
+        uiState = uiState,
         snackbarHostState = snackbarHostState,
         scope = scope,
         onAppClick = onAppClick
@@ -87,7 +89,7 @@ fun ListApps(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ListApps(
-    viewModel: ListAppsViewModel,
+    uiState: ListAppsUiState,
     snackbarHostState: SnackbarHostState,
     scope: CoroutineScope,
     onAppClick: () -> Unit,
@@ -142,23 +144,49 @@ fun ListApps(
     ) { innerPadding ->
 
 
-        LazyColumn(
-            contentPadding = innerPadding,
-            verticalArrangement = Arrangement.spacedBy(20.dp)
-        ) {
+        when (uiState) {
 
-            // items(listApps) перебирает элементы коллекции и предоставляет очередной item. Внутри лямбды ты описываешь, как отобразить этот item
-            items(listApps) { item ->
 
-                AppItem(
-                    item = item,
-                    onAppClick = { onAppClick() }
-                )
+            ListAppsUiState.Loading -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+            }
+
+
+            is ListAppsUiState.Success -> {
+
+                LazyColumn(
+                    contentPadding = innerPadding,
+                    verticalArrangement = Arrangement.spacedBy(20.dp)
+                ) {
+
+                    // items(listApps) перебирает элементы коллекции и предоставляет очередной item. Внутри лямбды ты описываешь, как отобразить этот item
+                    items(uiState.apps) { item ->
+                        AppItem(
+                            item = item,
+                            onAppClick = onAppClick
+                        )
+                    }
+                }
 
             }
 
+
+            ListAppsUiState.Error -> {
+                Text(
+                    text = stringResource(R.string.error_listapps),
+                    modifier = Modifier.padding(innerPadding)
+                )
+            }
         }
     }
+
 }
 
 
@@ -224,12 +252,25 @@ fun AppItem(
 
 
 
-@Preview
+@Preview(showBackground = true)
 @Composable
 fun PreviewListApps() {
     VKprojectTheme {
         ListApps(
-            viewModel = viewModel(),
+            uiState = ListAppsUiState.Success(
+                apps = listOf(
+                    AppInfo(
+                        Icons.Filled.Email,
+                        "VK Mail",
+                        "Быстрая и безопасная почта",
+                        "Инструменты",
+                        45.5f,
+                        5
+                    )
+                )
+            ),
+            snackbarHostState = remember { SnackbarHostState() },
+            scope = rememberCoroutineScope(),
             onAppClick = {}
         )
     }

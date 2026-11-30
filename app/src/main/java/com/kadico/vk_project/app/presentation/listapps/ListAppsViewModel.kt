@@ -2,7 +2,8 @@ package com.kadico.vk_project.app.presentation.listapps
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.kadico.vk_project.app.domain.GetAppInfoUseCase
+import com.kadico.vk_project.app.domain.GetListAppsUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -10,18 +11,9 @@ import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 
 
-
-
-
-
-
-
-
-
-
-
+@HiltViewModel
 class ListAppsViewModel @Inject constructor(                                                            // @Inject tells Dagger how to create instances of ListAppsViewModel
-    private val getAppInfoUseCase: GetAppInfoUseCase
+    private val getListAppsUseCase: GetListAppsUseCase
 ) : ViewModel() {
 
 
@@ -42,7 +34,7 @@ class ListAppsViewModel @Inject constructor(                                    
     private fun loadAppInfo() {
         viewModelScope.launch {
             try {
-                val result = getAppInfoUseCase.get()
+                val result = getListAppsUseCase.getListApps()
 
                 _uiState.value =
                     ListAppsUiState.Success(result)

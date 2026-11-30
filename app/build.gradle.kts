@@ -6,7 +6,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
-    // alias(libs.plugins.hilt.android)
+    alias(libs.plugins.hilt.android)
     alias(libs.plugins.google.devtools.ksp)                                                             // Интегрирует обработку Kotlin-кода процессорами KSP в сборку проекта
 }
 
@@ -51,9 +51,10 @@ kotlin {
     }
 }
 
-//hilt {
-//    enableAggregatingTask = true
-//}
+hilt {
+    enableAggregatingTask = true
+}
+
 ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
@@ -62,9 +63,9 @@ ksp {
 dependencies {
 
 
-    // Подключаем модули
+    // --- Подключаем модули
     implementation(project(":core"))
-    //implementation(project(":feature appdetails"))
+    implementation(project(":feature appdetails"))
 
 
     // --- Базовые библиотеки Android и Kotlin ---
@@ -100,9 +101,9 @@ dependencies {
 
 
     // --- Внедрение зависимостей (Hilt) ---
-    // implementation(libs.hilt.android)                                                                // Основная библиотека Hilt
-    // implementation(libs.hilt.navigation.compose)                                                     // Интеграция Hilt с навигацией Compose
-    // ksp(libs.hilt.compiler)                                                                          // Кодогенератор Hilt (требует плагин kapt / ksp)
+    implementation(libs.hilt.android)                                                                   // Основная библиотека Hilt
+    implementation(libs.hilt.navigation.compose)                                                        // Интеграция Hilt с навигацией Compose
+    ksp(libs.hilt.compiler)                                                                             // Кодогенератор Hilt (требует плагин kapt / ksp)
 
 
     // --- Локальная база данных (Room) ---

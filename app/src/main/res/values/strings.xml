@@ -2,4 +2,5 @@
     <string name="app_name">VK-project</string>
     <string name="toolbar">Toolbar</string>
     <string name="details_screen_temporarily_disabled">Details screen temporarily disabled</string>
+    <string name="error_listapps">Ошибка загрузки данных</string>
 </resources>

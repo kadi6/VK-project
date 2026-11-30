@@ -27,7 +27,7 @@ sealed interface ListAppsUiState {
     data object Loading : ListAppsUiState
 
     data class Success(
-        val appInfo: AppInfo
+        val apps: List<AppInfo>
     ) : ListAppsUiState
 
     data object Error : ListAppsUiState

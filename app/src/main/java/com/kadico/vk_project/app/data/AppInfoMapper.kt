@@ -4,10 +4,9 @@ import com.kadico.vk_project.app.domain.AppInfo
 import javax.inject.Inject
 
 
-
-
-
-
+/**
+ * Mapper преобразует DTO в Domain Model
+ */
 
 
 
