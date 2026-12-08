@@ -1,9 +1,10 @@
 package com.kadico.vk_project.app.di
 
-import com.kadico.vk_project.app.domain.GetAppInfoUseCase
-import com.kadico.vk_project.app.domain.GetAppInfoUseCaseImpl
-import com.kadico.vk_project.app.domain.GetListAppsUseCase
-import com.kadico.vk_project.app.domain.GetListAppsUseCaseImpl
+
+import com.kadico.vk_project.app.domain.GetAppListUseCase
+import com.kadico.vk_project.app.domain.GetAppListUseCaseImpl
+import com.kadico.vk_project.app.domain.GetAppUseCase
+import com.kadico.vk_project.app.domain.GetAppUseCaseImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -27,15 +28,15 @@ interface UseCaseBinds {
 
     @Binds
     @Singleton
-    fun bindUseCase(
-        impl: GetAppInfoUseCaseImpl
-    ): GetAppInfoUseCase
+    fun bindGetAppListUseCase(
+        impl: GetAppListUseCaseImpl
+    ): GetAppListUseCase
 
 
     @Binds
     @Singleton
-    fun bindGetListAppsUseCase(
-        impl: GetListAppsUseCaseImpl
-    ): GetListAppsUseCase
+    fun bindGetAppUseCase(
+        impl: GetAppUseCaseImpl
+    ): GetAppUseCase
 
 }

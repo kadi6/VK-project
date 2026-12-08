@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.CircularProgressIndicator
@@ -32,13 +31,15 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil3.compose.AsyncImage
 import com.kadico.vk_project.R
-import com.kadico.vk_project.app.domain.AppInfo
+import com.kadico.vk_project.app.domain.App
 import com.kadico.vk_project.app.presentation.theme.VKprojectTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -197,7 +198,7 @@ fun ListApps(
 // Создаем переиспользуемую вёрстку для одного элемента приложения
 @Composable
 fun AppItem(
-    item: AppInfo,
+    item: App,
     onAppClick: () -> Unit,
 ) {
     Column(
@@ -214,11 +215,12 @@ fun AppItem(
             horizontalAlignment = Alignment.Start,
             ) {
 
-            Icon(
-                imageVector = item.iconApp,
-                contentDescription = null,
+
+            AsyncImage(                                                                                 // Загрузка и отображение изображения по URL
+                model = item.iconUrl,
+                contentDescription = item.titleApp,
                 modifier = Modifier.size(48.dp),
-                tint = MaterialTheme.colorScheme.secondary
+                contentScale = ContentScale.Crop
             )
 
 
@@ -259,13 +261,12 @@ fun PreviewListApps() {
         ListApps(
             uiState = ListAppsUiState.Success(
                 apps = listOf(
-                    AppInfo(
-                        Icons.Filled.Email,
-                        "VK Mail",
-                        "Быстрая и безопасная почта",
-                        "Инструменты",
-                        45.5f,
-                        5
+                    App(
+                        id = "1",
+                        iconUrl = "https://example.com/icon.jpg",
+                        titleApp = "VK Mail",
+                        descriptionApp = "Быстрая и безопасная почта",
+                        categoryApp = "Инструменты"
                     )
                 )
             ),
