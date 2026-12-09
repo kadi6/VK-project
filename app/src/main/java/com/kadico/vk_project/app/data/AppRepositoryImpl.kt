@@ -1,10 +1,12 @@
 package com.kadico.vk_project.app.data
 
+import com.kadico.core.coroutines.CoroutineDispatchers
 import com.kadico.vk_project.app.data.network.AppApiService
 import com.kadico.vk_project.app.data.network.AppDto
 import com.kadico.vk_project.app.data.network.AppListMapper
 import com.kadico.vk_project.app.domain.App
 import com.kadico.vk_project.app.domain.AppRepository
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 
@@ -20,7 +22,8 @@ import javax.inject.Inject
 
 class AppRepositoryImpl @Inject constructor(
     private val apiService: AppApiService,
-    private val mapper: AppListMapper
+    private val mapper: AppListMapper,
+    private val dispatchers: CoroutineDispatchers
 ): AppRepository {
 
 
@@ -37,14 +40,18 @@ class AppRepositoryImpl @Inject constructor(
          *
          * Получает список объектов от сервера в формате DTO
          */
-        val dtoList: List<AppDto> = apiService.getAppListApi()
+        val dtoList: List<AppDto> = withContext(dispatchers.io()) {
+            apiService.getAppListApi()
+        }
 
 
         /**
          * Форматирует список объектов DTO в формат данных доменной модели
          */
-        val domainList: List<App> = dtoList.map { dto ->
-            mapper.map(dto)
+        val domainList: List<App> = withContext(dispatchers.default()) {
+            dtoList.map { dto ->
+                mapper.map(dto)
+            }
         }
         return domainList
     }
@@ -56,10 +63,14 @@ class AppRepositoryImpl @Inject constructor(
     override suspend fun getApp(id: String): App {
 
 
-        val dto = apiService.getAppApi(id)
+        val dto = withContext(dispatchers.io()) {
+            apiService.getAppApi(id)
+        }
 
 
-        val domainModel = mapper.map(dto)
+        val domainModel = withContext(dispatchers.default()) {
+            mapper.map(dto)
+        }
         return domainModel
     }
 

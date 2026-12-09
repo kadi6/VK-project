@@ -16,7 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.kadico.core.AppNavigator
+import com.kadico.core.navigation.AppNavigator
 import com.kadico.details.domain.AppDetails
 import com.kadico.details.domain.Category
 import com.kadico.details.domain.SimilarApp

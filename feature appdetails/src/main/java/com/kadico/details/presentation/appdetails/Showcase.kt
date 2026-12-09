@@ -24,7 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.kadico.core.AppNavigator
+import com.kadico.core.navigation.AppNavigator
 import com.kadico.details.R
 import com.kadico.details.data.fake.AppInfo
 import com.kadico.details.data.fake.listApps

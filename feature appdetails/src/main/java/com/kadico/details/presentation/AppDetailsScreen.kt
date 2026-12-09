@@ -17,7 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.kadico.core.AppNavigator
+import com.kadico.core.navigation.AppNavigator
 import com.kadico.details.R
 import com.kadico.details.presentation.appdetails.AppDetailsContent
 import com.kadico.details.presentation.appdetails.AppDetailsError

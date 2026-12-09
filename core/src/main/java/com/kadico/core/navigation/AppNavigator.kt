@@ -1,4 +1,4 @@
-package com.kadico.core
+package com.kadico.core.navigation
 
 
 

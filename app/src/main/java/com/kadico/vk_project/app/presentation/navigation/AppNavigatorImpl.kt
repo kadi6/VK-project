@@ -1,7 +1,7 @@
 package com.kadico.vk_project.app.presentation.navigation
 
 import androidx.navigation.NavController
-import com.kadico.core.AppNavigator
+import com.kadico.core.navigation.AppNavigator
 
 
 
