@@ -6,6 +6,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -14,6 +16,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -169,8 +172,16 @@ fun ListApps(
 
                     // items(listApps) перебирает элементы коллекции и предоставляет очередной item. Внутри лямбды ты описываешь, как отобразить этот item
                     items(uiState.apps) { item ->
+
+
+
+                        // Получаем рейтинг приложения по его идентификатору
+                        val rating: Float? = uiState.ratings[item.id]
+
+
                         AppItem(
                             item = item,
+                            rating = rating,
                             onAppClick = onAppClick
                         )
                     }
@@ -199,6 +210,7 @@ fun ListApps(
 @Composable
 fun AppItem(
     item: App,
+    rating: Float?,
     onAppClick: () -> Unit,
 ) {
     Column(
@@ -223,8 +235,29 @@ fun AppItem(
                 contentScale = ContentScale.Crop
             )
 
+            Row() {
+                Text(text = item.titleApp, style = MaterialTheme.typography.titleMedium)
 
-            Text(text = item.titleApp, style = MaterialTheme.typography.titleMedium)
+                Spacer(modifier = Modifier.padding(5.dp))
+
+                if (rating != null) {
+
+                    Icon(
+                        imageVector = Icons.Filled.Star,
+                        contentDescription = stringResource(R.string.rating),
+                        tint = Color(0xFFFFB300),
+                        modifier = Modifier.size(16.dp)
+                    )
+
+                    Text(
+                        text = rating.toString(),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+
+            }
+
+
             Text(
                 text = item.categoryApp,
                 style = MaterialTheme.typography.labelSmall,

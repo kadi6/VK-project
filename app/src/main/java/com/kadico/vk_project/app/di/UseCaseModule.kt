@@ -3,6 +3,8 @@ package com.kadico.vk_project.app.di
 
 import com.kadico.vk_project.app.domain.GetAppListUseCase
 import com.kadico.vk_project.app.domain.GetAppListUseCaseImpl
+import com.kadico.vk_project.app.domain.GetAppRatingUseCase
+import com.kadico.vk_project.app.domain.GetAppRatingUseCaseImpl
 import com.kadico.vk_project.app.domain.GetAppUseCase
 import com.kadico.vk_project.app.domain.GetAppUseCaseImpl
 import dagger.Binds
@@ -38,5 +40,11 @@ interface UseCaseBinds {
     fun bindGetAppUseCase(
         impl: GetAppUseCaseImpl
     ): GetAppUseCase
+
+    @Binds
+    @Singleton
+    fun bindGetAppRatingUseCase(
+        impl: GetAppRatingUseCaseImpl
+    ): GetAppRatingUseCase
 
 }

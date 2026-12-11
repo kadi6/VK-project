@@ -15,7 +15,8 @@ sealed interface ListAppsUiState {
     data object Loading : ListAppsUiState
 
     data class Success(
-        val apps: List<App>
+        val apps: List<App>,
+        val ratings: Map<String, Float> = emptyMap()
     ) : ListAppsUiState
 
     data object Error : ListAppsUiState

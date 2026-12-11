@@ -32,4 +32,14 @@ interface AppRepository {
      */
     suspend fun getApp(id: String): App
 
+
+
+    /**
+     * Определяет операцию получения рейтинга
+     * конкретного приложения по его идентификатору.
+     */
+    suspend fun getAppRating(id: String): Float
+
+
+
 }

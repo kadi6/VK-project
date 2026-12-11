@@ -74,4 +74,20 @@ class AppRepositoryImpl @Inject constructor(
         return domainModel
     }
 
+
+
+
+    /**
+     * Получает рейтинг конкретного приложения
+     * по его идентификатору, обращаясь к источнику данных.
+     */
+    override suspend fun getAppRating(id: String): Float {
+
+        val rating = withContext(dispatchers.io()) {
+            apiService.getRating(id)
+        }
+
+        return rating
+    }
+
 }
